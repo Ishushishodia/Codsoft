@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Creative Landing Page</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#f5f7fb;
+      color:#222;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+    header{
+      width:100%;
+      background:#111827;
+      padding:18px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:1000;
+    }
+
+    .logo{
+      color:#fff;
+      font-size:28px;
+      font-weight:700;
+    }
+
+    .logo span{
+      color:#38bdf8;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:30px;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:#fff;
+      font-size:15px;
+      transition:.3s;
+    }
+
+    nav ul li a:hover{
+      color:#38bdf8;
+    }
+
+    /* HERO SECTION */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:120px 8% 60px;
+      background:linear-gradient(to right,#111827,#1e293b);
+      color:#fff;
+      flex-wrap:wrap;
+    }
+
+    .hero-text{
+      flex:1;
+      min-width:300px;
+    }
+
+    .hero-text h1{
+      font-size:60px;
+      line-height:1.2;
+      margin-bottom:20px;
+    }
+
+    .hero-text h1 span{
+      color:#38bdf8;
+    }
+
+    .hero-text p{
+      font-size:18px;
+      color:#d1d5db;
+      line-height:1.8;
+      max-width:550px;
+      margin-bottom:30px;
+    }
+
+    .hero-btns{
+      display:flex;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:14px 30px;
+      border:none;
+      border-radius:8px;
+      font-size:15px;
+      font-weight:600;
+      cursor:pointer;
+      transition:.3s;
+      text-decoration:none;
+      display:inline-block;
+    }
+
+    .btn-primary{
+      background:#38bdf8;
+      color:#fff;
+    }
+
+    .btn-primary:hover{
+      background:#0ea5e9;
+      transform:translateY(-3px);
+    }
+
+    .btn-secondary{
+      background:transparent;
+      border:2px solid #38bdf8;
+      color:#38bdf8;
+    }
+
+    .btn-secondary:hover{
+      background:#38bdf8;
+      color:#fff;
+    }
+
+    .hero-image{
+      flex:1;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-width:300px;
+      margin-top:30px;
+    }
+
+    .hero-image img{
+      width:420px;
+      max-width:100%;
+      border-radius:20px;
+      box-shadow:0 10px 40px rgba(0,0,0,0.4);
+    }
+
+    /* FEATURES */
+    .features{
+      padding:90px 8%;
+      background:#fff;
+      text-align:center;
+    }
+
+    .section-title{
+      font-size:40px;
+      margin-bottom:15px;
+      color:#111827;
+    }
+
+    .section-subtitle{
+      color:#6b7280;
+      margin-bottom:60px;
+      font-size:16px;
+    }
+
+    .feature-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .feature-card{
+      background:#f9fafb;
+      padding:35px 25px;
+      border-radius:16px;
+      transition:.3s;
+      border:1px solid #e5e7eb;
+    }
+
+    .feature-card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .feature-icon{
+      font-size:45px;
+      margin-bottom:20px;
+    }
+
+    .feature-card h3{
+      margin-bottom:15px;
+      color:#111827;
+    }
+
+    .feature-card p{
+      color:#6b7280;
+      line-height:1.7;
+      font-size:15px;
+    }
+
+    /* ABOUT */
+    .about{
+      padding:90px 8%;
+      display:flex;
+      gap:60px;
+      align-items:center;
+      flex-wrap:wrap;
+      background:#eef2ff;
+    }
+
+    .about-image{
+      flex:1;
+      min-width:300px;
+    }
+
+    .about-image img{
+      width:100%;
+      border-radius:20px;
+    }
+
+    .about-content{
+      flex:1;
+      min-width:300px;
+    }
+
+    .about-content h2{
+      font-size:42px;
+      margin-bottom:20px;
+      color:#111827;
+    }
+
+    .about-content p{
+      color:#4b5563;
+      line-height:1.9;
+      margin-bottom:20px;
+    }
+
+    /* CONTACT */
+    .contact{
+      padding:90px 8%;
+      background:#111827;
+      color:#fff;
+      text-align:center;
+    }
+
+    .contact h2{
+      font-size:42px;
+      margin-bottom:20px;
+    }
+
+    .contact p{
+      color:#d1d5db;
+      margin-bottom:35px;
+      font-size:16px;
+    }
+
+    .contact .btn{
+      background:#38bdf8;
+      color:#fff;
+    }
+
+    .contact .btn:hover{
+      background:#0ea5e9;
+    }
+
+    /* FOOTER */
+    footer{
+      background:#0f172a;
+      color:#94a3b8;
+      text-align:center;
+      padding:22px;
+      font-size:14px;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+
+      .hero{
+        text-align:center;
+      }
+
+      .hero-text h1{
+        font-size:42px;
+      }
+
+      nav ul{
+        gap:15px;
+      }
+
+      .about{
+        text-align:center;
+      }
+    }
+
+    @media(max-width:600px){
+
+      header{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .hero{
+        padding-top:160px;
+      }
+
+      .hero-text h1{
+        font-size:34px;
+      }
+
+      .section-title{
+        font-size:32px;
+      }
+
+      .about-content h2,
+      .contact h2{
+        font-size:32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">Landing<span>Page</span></div>
+
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <div class="hero-text">
+      <h1>Create Modern <span>Landing Pages</span></h1>
+
+      <p>
+        A landing page is a perfect beginner web development project.
+        It helps you practice HTML and CSS while building beautiful,
+        responsive, and creative web designs.
+      </p>
+
+      <div class="hero-btns">
+        <a href="#" class="btn btn-primary">Get Started</a>
+        <a href="#" class="btn btn-secondary">Learn More</a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="Developer Workspace">
+    </div>
+
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+
+    <h2 class="section-title">Why Build a Landing Page?</h2>
+
+    <p class="section-subtitle">
+      Improve your frontend skills while creating visually attractive designs.
+    </p>
+
+    <div class="feature-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon">🎨</div>
+        <h3>Creative Design</h3>
+        <p>
+          Practice layouts, colors, spacing, typography, and visual hierarchy.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">💻</div>
+        <h3>HTML & CSS</h3>
+        <p>
+          Strengthen your understanding of structure and styling fundamentals.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3>Responsive Layout</h3>
+        <p>
+          Learn to make webpages work beautifully on desktop and mobile devices.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about">
+
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop" alt="Coding">
+    </div>
+
+    <div class="about-content">
+
+      <h2>Build & Learn</h2>
+
+      <p>
+        Landing pages are excellent projects for beginners because they allow you
+        to combine structure, styling, and creativity into a single webpage.
+      </p>
+
+      <p>
+        While building this project, you learn how to create sections,
+        align content, add navigation menus, design buttons, and improve
+        the user experience with responsive layouts.
+      </p>
+
+      <a href="#" class="btn btn-primary">Explore More</a>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact">
+
+    <h2>Start Your Web Development Journey</h2>
+
+    <p>
+      Practice consistently and turn your ideas into modern web experiences.
+    </p>
+
+    <a href="#" class="btn">Join Now</a>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 Creative Landing Page | Designed with HTML & CSS
+  </footer>
+
+</body>
+</html>
