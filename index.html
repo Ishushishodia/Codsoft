@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ishu Shishodia Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Open Sans',sans-serif;
+    overflow-x:hidden;
+    color:#333;
+}
+
+/* NAVBAR */
+
+#navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:60px;
+    background:#2b2b2b;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 30px;
+    z-index:1000;
+}
+
+.brand-title{
+    color:#fff;
+    font-size:1.2rem;
+    font-weight:800;
+    font-family:'Montserrat',sans-serif;
+}
+
+.brand-sub{
+    color:#aaa;
+    font-size:.65rem;
+}
+
+#navbar nav ul{
+    list-style:none;
+    display:flex;
+    gap:10px;
+}
+
+#navbar nav ul li a{
+    color:#ccc;
+    text-decoration:none;
+    font-size:.7rem;
+    font-weight:700;
+    text-transform:uppercase;
+    font-family:'Montserrat',sans-serif;
+    letter-spacing:.1em;
+    padding:7px 10px;
+    border-radius:4px;
+    transition:.3s;
+}
+
+#navbar nav ul li a:hover{
+    background:#2979ff;
+    color:#fff;
+}
+
+/* HERO */
+
+#home{
+    min-height:100vh;
+    background:#3a3a3a;
+    position:relative;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    padding-top:60px;
+}
+
+.hero-bg{
+    position:absolute;
+    top:0;
+    right:0;
+    bottom:0;
+    width:60%;
+    background:linear-gradient(to right,#3a3a3a 0%,rgba(58,58,58,0) 40%);
+    z-index:1;
+}
+
+.hero-bg-img{
+    position:absolute;
+    top:0;
+    right:0;
+    bottom:0;
+    width:58%;
+
+    background-image:url("https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1200&auto=format&fit=crop");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    opacity:.75;
+}
+
+.hero-content{
+    position:relative;
+    z-index:5;
+    padding-left:60px;
+    max-width:600px;
+}
+
+.hero-name{
+    color:#fff;
+    font-size:4rem;
+    font-weight:900;
+    font-family:'Montserrat',sans-serif;
+    line-height:1.1;
+    margin-bottom:20px;
+}
+
+.hero-desc{
+    color:#ddd;
+    line-height:1.8;
+    margin-bottom:30px;
+    max-width:450px;
+}
+
+.btn-hire{
+    display:inline-block;
+    padding:13px 35px;
+    background:#2979ff;
+    color:#fff;
+    text-decoration:none;
+    border-radius:4px;
+    font-size:.75rem;
+    font-weight:700;
+    font-family:'Montserrat',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    transition:.3s;
+}
+
+.btn-hire:hover{
+    background:#1457cc;
+    transform:translateY(-2px);
+}
+
+.hero-avatar{
+    position:absolute;
+    bottom:70px;
+    left:60px;
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    overflow:hidden;
+    border:4px solid #2979ff;
+    z-index:10;
+}
+
+.hero-avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* ABOUT */
+
+#about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    background:#f5f5f5;
+}
+
+.about-img{
+    min-height:500px;
+
+    background-image:url("https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1200&auto=format&fit=crop");
+    background-size:cover;
+    background-position:center;
+}
+
+.about-text{
+    padding:70px 60px;
+}
+
+.sec-label{
+    color:#2979ff;
+    font-size:.7rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.2em;
+    font-family:'Montserrat',sans-serif;
+    margin-bottom:10px;
+}
+
+.sec-heading{
+    font-size:2rem;
+    font-weight:800;
+    font-family:'Montserrat',sans-serif;
+    margin-bottom:10px;
+}
+
+.blue-bar{
+    width:50px;
+    height:4px;
+    background:#2979ff;
+    margin-bottom:25px;
+}
+
+.about-lead{
+    font-size:1rem;
+    font-weight:700;
+    margin-bottom:15px;
+}
+
+.about-body{
+    color:#555;
+    line-height:1.9;
+    margin-bottom:30px;
+}
+
+.btn-dl{
+    display:inline-block;
+    background:#2979ff;
+    color:#fff;
+    text-decoration:none;
+    padding:13px 28px;
+    border-radius:4px;
+    font-size:.75rem;
+    font-weight:700;
+    font-family:'Montserrat',sans-serif;
+    letter-spacing:.1em;
+    transition:.3s;
+}
+
+.btn-dl:hover{
+    background:#1457cc;
+}
+
+/* SKILLS */
+
+#skills{
+    background:#2b2b2b;
+    padding:80px 60px;
+}
+
+.sec-title{
+    color:#fff;
+    text-align:center;
+    font-size:2rem;
+    font-weight:800;
+    font-family:'Montserrat',sans-serif;
+    margin-bottom:10px;
+}
+
+.sec-rule{
+    width:50px;
+    height:4px;
+    background:#2979ff;
+    margin:0 auto 40px;
+}
+
+.skills-wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.sk{
+    margin-bottom:25px;
+}
+
+.sk-head{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:8px;
+}
+
+.sk-name{
+    color:#fff;
+    font-family:'Montserrat',sans-serif;
+}
+
+.sk-pct{
+    color:#2979ff;
+    font-weight:700;
+}
+
+.sk-bar{
+    height:6px;
+    background:#444;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.sk-fill{
+    height:100%;
+    background:#2979ff;
+    border-radius:20px;
+}
+
+/* CONTACT */
+
+#contact{
+    padding:80px 60px;
+    background:#f5f5f5;
+}
+
+.contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.contact-box{
+    background:#fff;
+    padding:35px;
+    border-radius:8px;
+}
+
+.contact-box h3{
+    margin-bottom:20px;
+    font-family:'Montserrat',sans-serif;
+}
+
+.contact-box p{
+    margin-bottom:12px;
+    color:#555;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group input,
+.form-group textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:4px;
+    outline:none;
+}
+
+.form-group textarea{
+    resize:none;
+}
+
+.btn-send{
+    background:#2979ff;
+    color:#fff;
+    border:none;
+    padding:13px 30px;
+    border-radius:4px;
+    cursor:pointer;
+    font-weight:700;
+    font-family:'Montserrat',sans-serif;
+    letter-spacing:.1em;
+    transition:.3s;
+}
+
+.btn-send:hover{
+    background:#1457cc;
+}
+
+/* FOOTER */
+
+footer{
+    background:#1d1d1d;
+    color:#888;
+    text-align:center;
+    padding:20px;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+    #navbar{
+        flex-direction:column;
+        height:auto;
+        padding:15px;
+    }
+
+    #navbar nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        margin-top:10px;
+    }
+
+    #about{
+        grid-template-columns:1fr;
+    }
+
+    .skills-wrap{
+        grid-template-columns:1fr;
+    }
+
+    .contact-grid{
+        grid-template-columns:1fr;
+    }
+
+    .hero-content{
+        padding:0 20px;
+    }
+
+    .hero-name{
+        font-size:2.5rem;
+    }
+
+    .hero-avatar{
+        width:80px;
+        height:80px;
+        left:20px;
+    }
+
+    #skills,
+    #contact{
+        padding:60px 20px;
+    }
+
+    .about-text{
+        padding:50px 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header id="navbar">
+
+    <div>
+        <div class="brand-title">Online Portfolio</div>
+        <div class="brand-sub">Just another My Blog site</div>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+</header>
+
+<!-- HERO -->
+
+<section id="home">
+
+    <div class="hero-bg-img"></div>
+    <div class="hero-bg"></div>
+
+    <div class="hero-content">
+
+        <h1 class="hero-name">
+            ISHU <br>
+            SHISHODIA
+        </h1>
+
+        <p class="hero-desc">
+            Hi, I am a Professional Full Stack Developer and UI Designer.
+            I build modern websites and amazing digital experiences with
+            clean design and scalable code.
+        </p>
+
+        <a href="#contact" class="btn-hire">
+            Hire Me
+        </a>
+
+    </div>
+
+    <div class="hero-avatar">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=800&auto=format&fit=crop" alt="Profile Photo">
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <div class="about-img"></div>
+
+    <div class="about-text">
+
+        <p class="sec-label">Who I Am</p>
+
+        <h2 class="sec-heading">ABOUT ME</h2>
+
+        <div class="blue-bar"></div>
+
+        <p class="about-lead">
+            Full Stack Developer & UI Designer
+        </p>
+
+        <p class="about-body">
+            I create responsive websites, modern web applications,
+            and user-friendly digital experiences using HTML, CSS,
+            JavaScript, React.js, Node.js, MongoDB, and modern UI tools.
+        </p>
+
+        <a href="#" class="btn-dl">
+            DOWNLOAD RESUME
+        </a>
+
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+    <p class="sec-label" style="text-align:center;color:#7ab0ff">
+        Expertise
+    </p>
+
+    <h2 class="sec-title">
+        MY SKILLS
+    </h2>
+
+    <div class="sec-rule"></div>
+
+    <div class="skills-wrap">
+
+        <div>
+
+            <div class="sk">
+                <div class="sk-head">
+                    <span class="sk-name">HTML / CSS</span>
+                    <span class="sk-pct">95%</span>
+                </div>
+
+                <div class="sk-bar">
+                    <div class="sk-fill" style="width:95%"></div>
+                </div>
+            </div>
+
+            <div class="sk">
+                <div class="sk-head">
+                    <span class="sk-name">JavaScript</span>
+                    <span class="sk-pct">90%</span>
+                </div>
+
+                <div class="sk-bar">
+                    <div class="sk-fill" style="width:90%"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <div>
+
+            <div class="sk">
+                <div class="sk-head">
+                    <span class="sk-name">React.js</span>
+                    <span class="sk-pct">88%</span>
+                </div>
+
+                <div class="sk-bar">
+                    <div class="sk-fill" style="width:88%"></div>
+                </div>
+            </div>
+
+            <div class="sk">
+                <div class="sk-head">
+                    <span class="sk-name">Node.js</span>
+                    <span class="sk-pct">85%</span>
+                </div>
+
+                <div class="sk-bar">
+                    <div class="sk-fill" style="width:85%"></div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <div class="contact-grid">
+
+        <div class="contact-box">
+
+            <h3>Contact Information</h3>
+
+            <p><strong>Email:</strong> ishu@example.com</p>
+
+            <p><strong>Phone:</strong> +91 98765 43210</p>
+
+            <p><strong>Location:</strong> Ghaziabad, India</p>
+
+        </div>
+
+        <div class="contact-box">
+
+            <h3>Send Message</h3>
+
+            <div class="form-group">
+                <input type="text" placeholder="Your Name">
+            </div>
+
+            <div class="form-group">
+                <input type="email" placeholder="Your Email">
+            </div>
+
+            <div class="form-group">
+                <textarea rows="5" placeholder="Your Message"></textarea>
+            </div>
+
+            <button class="btn-send">
+                SEND MESSAGE
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    © 2025 Ishu Shishodia. All Rights Reserved.
+</footer>
+
+</body>
+</html>
